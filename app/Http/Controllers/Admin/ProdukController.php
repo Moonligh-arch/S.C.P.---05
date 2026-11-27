@@ -49,7 +49,7 @@ class ProdukController extends Controller
 
     public function show(Produk $produk)
     {
-        $produk->load(['merek', 'varian']);
+        $produk->load(['merek', 'varian', 'spesifikasi']);
 
         return view('admin.katalog.produk.show', compact('produk'));
     }
