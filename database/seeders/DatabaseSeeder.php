@@ -24,5 +24,6 @@ class DatabaseSeeder extends Seeder
 
         // Seed data katalog (merek, kategori, produk, varian, spesifikasi)
         $this->call(KatalogSeeder::class);
+        $this->call(SpesifikasiSeeder::class);
     }
 }

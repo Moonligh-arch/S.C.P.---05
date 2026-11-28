@@ -6,6 +6,7 @@ use App\Enums\KategoriProduk;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Storage;
 
 class Produk extends Model
@@ -44,6 +45,38 @@ class Produk extends Model
     public function varian(): HasMany
     {
         return $this->hasMany(VarianProduk::class, 'produk_id');
+    }
+
+    /**
+     * Relasi: satu produk punya banyak spesifikasi.
+     */
+    public function spesifikasi(): HasMany
+    {
+        return $this->hasMany(SpesifikasiProduk::class, 'produk_id')->orderBy('urutan');
+    }
+
+    /**
+     * Relasi: satu produk punya banyak ulasan.
+     */
+    public function ulasan(): HasMany
+    {
+        return $this->hasMany(Ulasan::class, 'produk_id');
+    }
+
+    /**
+     * Rating rata-rata dari seluruh ulasan.
+     */
+    public function getRatingRataAttribute(): ?float
+    {
+        return (float) ($this->ulasan_avg_rating ?? $this->ulasan()->avg('rating') ?? 0);
+    }
+
+    /**
+     * Total jumlah ulasan.
+     */
+    public function getJumlahUlasanAttribute(): int
+    {
+        return (int) ($this->ulasan_count ?? $this->ulasan()->count() ?? 0);
     }
 
     /**
