@@ -18,6 +18,9 @@ class DatabaseSeeder extends Seeder
         //     'email' => 'test@example.com',
         // ]);
 
+        // Seed akun admin default
+        $this->call(AdminSeeder::class);
+
         // Seed data katalog (merek, kategori, produk, varian, spesifikasi)
         $this->call(KatalogSeeder::class);
         $this->call(SpesifikasiSeeder::class);

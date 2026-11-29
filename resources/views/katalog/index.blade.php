@@ -173,7 +173,7 @@
 
                 {{-- Tombol --}}
                 <div class="col-6 col-md-2 d-flex gap-2">
-                    <button type="submit" class="btn btn-primary btn-sm flex-grow-1">
+                    <button type="submit" class="btn btn-primary btn-sm grow">
                         <i class="bi bi-funnel"></i> Filter
                     </button>
                     @if($cari || $merekId || $kategori || $sort !== 'terbaru')

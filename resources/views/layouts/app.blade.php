@@ -8,10 +8,13 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
+        body { background-color: #f8f9fa; }
         .card-produk { transition: transform .2s; }
         .card-produk:hover { transform: translateY(-4px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.12); }
         .card-produk img { height: 220px; object-fit: cover; }
         .navbar-brand { font-weight: 700; }
+        .btn-primary { background-color: #2563eb; border-color: #2563eb; }
+        .btn-primary:hover { background-color: #1d4ed8; border-color: #1d4ed8; }
     </style>
     @stack('styles')
 </head>
@@ -37,7 +40,7 @@
                     @auth
                         @if(auth()->user()->role === 'admin')
                             <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle {{ request()->is('admin/*') ? 'active' : '' }}"
+                                <a class="nav-link dropdown-toggle {{ request()->is('admin/produk*') || request()->is('admin/merek*') || request()->is('admin/spesifikasi*') || request()->is('admin/varian*') ? 'active' : '' }}"
                                    href="#" role="button" data-bs-toggle="dropdown">
                                     <i class="bi bi-gear"></i> Admin Katalog
                                 </a>
@@ -45,6 +48,12 @@
                                     <li><a class="dropdown-item" href="{{ route('admin.produk.index') }}">Produk</a></li>
                                     <li><a class="dropdown-item" href="{{ route('admin.merek.index') }}">Merek</a></li>
                                 </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}"
+                                   href="{{ route('admin.orders.index') }}">
+                                    <i class="bi bi-receipt-cutoff"></i> Kelola Pesanan
+                                </a>
                             </li>
                         @endif
                     @endauth
@@ -67,7 +76,8 @@
                                 <i class="bi bi-person-circle"></i> {{ auth()->user()->name }}
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end">
-                                <li><a class="dropdown-item" href="{{ route('profil.index') }}">Profil</a></li>
+                                <li><a class="dropdown-item" href="{{ route('profil.index') }}"><i class="bi bi-person"></i> Profil</a></li>
+                                <li><a class="dropdown-item" href="{{ route('transaksi.index') }}"><i class="bi bi-bag-check"></i> Transaksi</a></li>
                                 <li><hr class="dropdown-divider"></li>
                                 <li>
                                     <form method="POST" action="{{ route('logout') }}">

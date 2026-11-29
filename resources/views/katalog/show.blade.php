@@ -198,28 +198,20 @@
                                     <div class="text-primary fw-bold fs-5">{{ formatRupiah($v->harga) }}</div>
                                 </div>
 
-                                @if(Route::has('checkout.create'))
-                                    @if($v->stok > 0)
-                                        <a href="{{ route('checkout.create', ['varian' => $v->id]) }}"
-                                           class="btn btn-primary px-3">
-                                            <i class="bi bi-cart-check"></i> Beli
-                                        </a>
-                                    @else
-                                        <button class="btn btn-secondary px-3" disabled>
-                                            <i class="bi bi-x-circle"></i> Habis
+                                @if($v->stok > 0)
+                                    <form action="{{ route('checkout.create') }}" method="GET" class="d-flex align-items-center gap-2">
+                                        <input type="hidden" name="product_variant_id" value="{{ $v->id }}">
+                                        <input type="number" name="quantity" value="1" min="1" max="{{ $v->stok }}"
+                                               class="form-control form-control-sm text-center" style="width: 66px;"
+                                               aria-label="Jumlah beli">
+                                        <button type="submit" class="btn btn-primary px-3">
+                                            <i class="bi bi-cart-check"></i> Beli Sekarang
                                         </button>
-                                    @endif
+                                    </form>
                                 @else
-                                    @if($v->stok > 0)
-                                        <button class="btn btn-outline-primary px-3" disabled
-                                                title="Checkout aktif setelah modul Transaksi dipasang">
-                                            <i class="bi bi-cart-plus"></i> Beli
-                                        </button>
-                                    @else
-                                        <button class="btn btn-outline-secondary px-3" disabled>
-                                            <i class="bi bi-x-circle"></i> Habis
-                                        </button>
-                                    @endif
+                                    <button class="btn btn-secondary px-3" disabled>
+                                        <i class="bi bi-x-circle"></i> Habis
+                                    </button>
                                 @endif
                             </div>
                         </div>
@@ -251,7 +243,7 @@
                         <div class="d-flex align-items-center gap-2 mb-1 rating-bar">
                             <span class="text-muted small" style="width:16px;">{{ $bintang }}</span>
                             <i class="bi bi-star-fill text-warning" style="font-size:.7rem;"></i>
-                            <div class="progress flex-grow-1">
+                            <div class="progress grow">
                                 <div class="progress-bar bg-warning"
                                      style="width:{{ $jumlahUlasan > 0 ? round($jumlah / $jumlahUlasan * 100) : 0 }}%"></div>
                             </div>
@@ -281,10 +273,10 @@
                 <div class="col-12 col-md-6">
                     <div class="card ulasan-card p-3">
                         <div class="d-flex gap-3">
-                            <div class="avatar-circle flex-shrink-0">
+                            <div class="avatar-circle shrink-0">
                                 {{ mb_strtoupper(mb_substr($u->user->name ?? '?', 0, 1)) }}
                             </div>
-                            <div class="flex-grow-1">
+                            <div class="grow">
                                 <div class="d-flex justify-content-between align-items-start mb-1">
                                     <span class="fw-semibold">{{ $u->user->name ?? 'Pengguna' }}</span>
                                     <span class="text-muted small">{{ $u->created_at->diffForHumans() }}</span>

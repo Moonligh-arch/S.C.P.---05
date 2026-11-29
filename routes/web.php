@@ -8,3 +8,4 @@ Route::get('/', function () {
 
 require __DIR__.'/profil.php';
 require __DIR__.'/katalog.php';
+require __DIR__.'/transaksi.php';
