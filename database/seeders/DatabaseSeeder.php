@@ -20,6 +20,8 @@ class DatabaseSeeder extends Seeder
 
         // Seed akun admin default
         $this->call(AdminSeeder::class);
+        $this->call(CourierSeeder::class);
+        $this->call(ShippingMethodSeeder::class);
 
         // Seed data katalog (merek, kategori, produk, varian, spesifikasi)
         $this->call(KatalogSeeder::class);
