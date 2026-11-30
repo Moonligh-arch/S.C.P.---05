@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Order;
 use App\Models\OrderItem;
-use App\Models\ShippingMethod;
 use App\Models\StockTransaction;
 use App\Models\VarianProduk;
 use Illuminate\Http\Request;
@@ -34,13 +33,8 @@ class CheckoutController extends Controller
 
         $user = Auth::user();
         $bankAccounts = Order::bankAccounts();
-        $shippingMethods = ShippingMethod::where('is_active', true)
-            ->orderBy('service_name')
-            ->get();
         $subtotal = $varian->harga * $quantity;
-        $selectedShippingMethodId = old('shipping_method_id', $shippingMethods->first()?->id);
-        $selectedShippingMethod = $shippingMethods->firstWhere('id', $selectedShippingMethodId);
-        $shippingCost = $selectedShippingMethod?->shipping_cost ?? 0;
+        $shippingCost = 0;
         $total = $subtotal + $shippingCost;
 
         return view('checkout.create', compact(
@@ -48,8 +42,6 @@ class CheckoutController extends Controller
             'quantity',
             'user',
             'bankAccounts',
-            'shippingMethods',
-            'selectedShippingMethodId',
             'subtotal',
             'shippingCost',
             'total'
@@ -61,15 +53,8 @@ class CheckoutController extends Controller
         $request->validate([
             'product_variant_id' => 'required|integer|exists:varian_produk,id',
             'quantity' => 'required|integer|min:1',
-            'shipping_method_id' => [
-                'required',
-                'integer',
-                Rule::exists('shipping_methods', 'id')->where('is_active', true),
-            ],
             'payment_method' => ['required', Rule::in(array_keys(Order::bankAccounts()))],
         ], [
-            'shipping_method_id.required' => 'Pilih layanan pengiriman terlebih dahulu.',
-            'shipping_method_id.exists' => 'Layanan pengiriman tidak tersedia.',
             'payment_method.required' => 'Pilih metode pembayaran terlebih dahulu.',
             'payment_method.in' => 'Metode pembayaran tidak valid.',
         ]);
@@ -92,17 +77,8 @@ class CheckoutController extends Controller
                     throw new RuntimeException('Stok varian "' . $varian->label . '" tidak mencukupi (tersisa ' . $varian->stok . ').');
                 }
 
-                $shippingMethod = ShippingMethod::whereKey($request->shipping_method_id)
-                    ->where('is_active', true)
-                    ->lockForUpdate()
-                    ->first();
-
-                if (! $shippingMethod) {
-                    throw new RuntimeException('Layanan pengiriman yang dipilih sudah tidak tersedia. Silakan pilih layanan lain.');
-                }
-
                 $subtotal = $varian->harga * $quantity;
-                $shippingCost = (float) $shippingMethod->shipping_cost;
+                $shippingCost = 0;
                 $totalAmount = $subtotal + $shippingCost;
 
                 $order = Order::create([
@@ -112,8 +88,6 @@ class CheckoutController extends Controller
                     'payment_method' => $request->payment_method,
                     'subtotal' => $subtotal,
                     'shipping_cost' => $shippingCost,
-                    'shipping_method_id' => $shippingMethod->id,
-                    'shipping_service' => $shippingMethod->service_name,
                     'total_amount' => $totalAmount,
                     'recipient_name' => $user->name,
                     'recipient_phone' => $user->telepon,

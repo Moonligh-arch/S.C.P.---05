@@ -49,40 +49,10 @@
                 </div>
             </div>
 
-            {{-- 2. Pilihan Pengiriman --}}
+            {{-- 2. Produk Dipesan --}}
             <div class="card border shadow-sm mb-4">
                 <div class="card-header bg-white py-3">
-                    <h6 class="fw-bold mb-0"><i class="bi bi-truck text-primary"></i> 2. Pilihan Pengiriman</h6>
-                </div>
-                <div class="card-body">
-                    @forelse($shippingMethods as $shippingMethod)
-                        <label class="border rounded p-3 d-flex align-items-center gap-3 mb-2" style="cursor: pointer;">
-                            <input class="form-check-input mt-0" type="radio" name="shipping_method_id"
-                                   value="{{ $shippingMethod->id }}"
-                                   data-shipping-cost="{{ $shippingMethod->shipping_cost }}"
-                                   {{ (string) old('shipping_method_id', $selectedShippingMethodId) === (string) $shippingMethod->id ? 'checked' : '' }}
-                                   required>
-                            <div class="flex-grow-1">
-                                <div class="fw-bold">{{ $shippingMethod->service_name }}</div>
-                                <div class="small text-muted">Estimasi {{ $shippingMethod->estimated_days }} hari</div>
-                            </div>
-                            <div class="fw-semibold">{{ formatRupiah($shippingMethod->shipping_cost) }}</div>
-                        </label>
-                    @empty
-                        <div class="alert alert-warning mb-0">
-                            Belum ada layanan pengiriman aktif. Silakan hubungi admin sebelum melanjutkan checkout.
-                        </div>
-                    @endforelse
-                    @error('shipping_method_id')
-                        <div class="text-danger small mt-2">{{ $message }}</div>
-                    @enderror
-                </div>
-            </div>
-
-            {{-- 3. Produk Dipesan --}}
-            <div class="card border shadow-sm mb-4">
-                <div class="card-header bg-white py-3">
-                    <h6 class="fw-bold mb-0"><i class="bi bi-phone text-primary"></i> 3. Produk Dipesan</h6>
+                    <h6 class="fw-bold mb-0"><i class="bi bi-phone text-primary"></i> 2. Produk Dipesan</h6>
                 </div>
                 <div class="card-body">
                     <div class="d-flex flex-wrap align-items-center gap-3">
@@ -107,10 +77,10 @@
                 </div>
             </div>
 
-            {{-- 4. Metode Pembayaran --}}
+            {{-- 3. Metode Pembayaran --}}
             <div class="card border shadow-sm">
                 <div class="card-header bg-white py-3">
-                    <h6 class="fw-bold mb-0"><i class="bi bi-bank text-primary"></i> 4. Metode Pembayaran (Transfer Bank / E-Wallet)</h6>
+                    <h6 class="fw-bold mb-0"><i class="bi bi-bank text-primary"></i> 3. Metode Pembayaran (Transfer Bank / E-Wallet)</h6>
                 </div>
                 <div class="card-body">
                     <p class="text-muted small mb-3">
@@ -138,11 +108,11 @@
             </div>
         </div>
 
-        {{-- 5. Ringkasan Pembayaran --}}
+        {{-- 4. Ringkasan Pembayaran --}}
         <div class="col-lg-4">
             <div class="card border shadow-sm">
                 <div class="card-header bg-white py-3">
-                    <h6 class="fw-bold mb-0"><i class="bi bi-receipt text-primary"></i> 5. Ringkasan Pembayaran</h6>
+                    <h6 class="fw-bold mb-0"><i class="bi bi-receipt text-primary"></i> 4. Ringkasan Pembayaran</h6>
                 </div>
                 <div class="card-body">
                     <div class="d-flex justify-content-between mb-2 small">
@@ -151,16 +121,16 @@
                     </div>
                     <div class="d-flex justify-content-between mb-3 small">
                         <span class="text-muted">Ongkos Kirim</span>
-                        <span id="shipping-cost-display" class="fw-semibold">{{ formatRupiah($shippingCost) }}</span>
+                        <span class="text-success fw-semibold">Gratis Ongkir (Rp 0)</span>
                     </div>
                     <hr>
                     <div class="d-flex justify-content-between align-items-center mb-4">
                         <span class="fw-bold">Total Pembayaran</span>
-                        <span id="total-display" class="fw-bold fs-4 text-primary">{{ formatRupiah($total) }}</span>
+                        <span class="fw-bold fs-4 text-primary">{{ formatRupiah($total) }}</span>
                     </div>
 
                     <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold"
-                            {{ $user->punyaAlamatLengkap() && $shippingMethods->isNotEmpty() ? '' : 'disabled' }}>
+                            {{ $user->punyaAlamatLengkap() ? '' : 'disabled' }}>
                         <i class="bi bi-check-circle"></i> Buat Pesanan
                     </button>
 
@@ -175,23 +145,3 @@
     </div>
 </form>
 @endsection
-
-@push('scripts')
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const radios = document.querySelectorAll('input[name="shipping_method_id"]');
-    const shippingCostDisplay = document.getElementById('shipping-cost-display');
-    const totalDisplay = document.getElementById('total-display');
-    const subtotal = {{ (float) $subtotal }};
-    const formatter = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 });
-
-    radios.forEach(function (radio) {
-        radio.addEventListener('change', function () {
-            const shippingCost = Number(radio.dataset.shippingCost);
-            shippingCostDisplay.textContent = 'Rp ' + formatter.format(shippingCost);
-            totalDisplay.textContent = 'Rp ' + formatter.format(subtotal + shippingCost);
-        });
-    });
-});
-</script>
-@endpush

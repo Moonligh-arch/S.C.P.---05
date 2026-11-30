@@ -49,27 +49,10 @@
                                     <li><a class="dropdown-item" href="{{ route('admin.merek.index') }}">Merek</a></li>
                                 </ul>
                             </li>
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle {{ request()->is('admin/pengiriman*') || request()->is('admin/metode-pengiriman*') ? 'active' : '' }}"
-                                   href="#" role="button" data-bs-toggle="dropdown">
-                                    <i class="bi bi-truck"></i> Pengiriman
-                                </a>
-                                <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="{{ route('admin.metode-pengiriman.index') }}">Kelola Pengiriman</a></li>
-                                    <li><a class="dropdown-item" href="{{ route('admin.pengiriman.index') }}">Status Pengiriman</a></li>
-                                </ul>
-                            </li>
                             <li class="nav-item">
                                 <a class="nav-link {{ request()->routeIs('admin.orders.*') ? 'active' : '' }}"
                                    href="{{ route('admin.orders.index') }}">
                                     <i class="bi bi-receipt-cutoff"></i> Kelola Pesanan
-                                </a>
-                            </li>
-                        @elseif(auth()->user()->isKurir())
-                            <li class="nav-item">
-                                <a class="nav-link {{ request()->routeIs('kurir.pengiriman.*') ? 'active' : '' }}"
-                                   href="{{ route('kurir.pengiriman.index') }}">
-                                    <i class="bi bi-truck"></i> Status Pengiriman
                                 </a>
                             </li>
                         @endif
@@ -95,9 +78,6 @@
                             <ul class="dropdown-menu dropdown-menu-end">
                                 <li><a class="dropdown-item" href="{{ route('profil.index') }}"><i class="bi bi-person"></i> Profil</a></li>
                                 <li><a class="dropdown-item" href="{{ route('transaksi.index') }}"><i class="bi bi-bag-check"></i> Transaksi</a></li>
-                                @if(auth()->user()->isPembeli())
-                                    <li><a class="dropdown-item" href="{{ route('pengiriman.status.index') }}"><i class="bi bi-truck"></i> Status Pengiriman</a></li>
-                                @endif
                                 <li><hr class="dropdown-divider"></li>
                                 <li>
                                     <form method="POST" action="{{ route('logout') }}">

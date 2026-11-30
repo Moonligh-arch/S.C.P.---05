@@ -101,17 +101,13 @@
                 </div>
             @endforeach
 
-            @if($order->shipment)
+            @if($order->status === \App\Models\Order::STATUS_SHIPPED && $order->shipment)
                 <div class="mt-3 p-3 bg-light rounded border small d-flex flex-wrap justify-content-between align-items-center gap-2">
                     <div>
                         <i class="bi bi-truck text-primary me-1"></i>
-                        {{ \App\Models\Shipment::statusLabels()[$order->shipment->status] ?? $order->shipment->status }}
-                        via <strong>{{ $order->shipment->courier }}</strong>
-                        @if($order->shipment->tracking_number)
-                            &bull; No. Resi: <strong>{{ $order->shipment->tracking_number }}</strong>
-                        @endif
+                        Kurir: <strong>{{ $order->shipment->courier }}</strong> &bull;
+                        No. Resi: <strong>{{ $order->shipment->tracking_number }}</strong>
                     </div>
-                    <a href="{{ route('pengiriman.status.index') }}" class="btn btn-outline-primary btn-sm">Lacak Pengiriman</a>
                 </div>
             @endif
         </div>
@@ -136,9 +132,13 @@
                     <a href="{{ route('transaksi.show', $order) }}" class="btn btn-outline-secondary btn-sm">
                         Detail
                     </a>
-                    <a href="{{ route('pengiriman.status.index') }}" class="btn btn-primary btn-sm">
-                        <i class="bi bi-truck"></i> Lacak Pengiriman
-                    </a>
+                    <form action="{{ route('transaksi.terima', $order) }}" method="POST"
+                          onsubmit="return confirm('Konfirmasi bahwa pesanan sudah Anda terima dengan baik?')">
+                        @csrf
+                        <button type="submit" class="btn btn-success btn-sm">
+                            <i class="bi bi-check2-circle"></i> Pesanan Diterima
+                        </button>
+                    </form>
                 @else
                     <a href="{{ route('transaksi.show', $order) }}" class="btn btn-outline-secondary btn-sm">
                         <i class="bi bi-eye"></i> Lihat Detail

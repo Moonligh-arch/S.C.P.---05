@@ -30,8 +30,6 @@ class User extends Authenticatable
 
     public const ROLE_PEMBELI = 'pembeli';
 
-    public const ROLE_KURIR = 'kurir';
-
     protected function casts(): array
     {
         return [
@@ -48,11 +46,6 @@ class User extends Authenticatable
     public function isPembeli(): bool
     {
         return $this->role === self::ROLE_PEMBELI;
-    }
-
-    public function isKurir(): bool
-    {
-        return $this->role === self::ROLE_KURIR;
     }
 
     public function punyaAlamatLengkap(): bool

@@ -90,6 +90,25 @@ class TransaksiController extends Controller
             ->with('sukses', 'Bukti pembayaran berhasil diunggah. Menunggu verifikasi admin.');
     }
 
+    public function terima(Order $order)
+    {
+        abort_if($order->user_id !== Auth::id(), 403);
+
+        if ($order->status !== Order::STATUS_SHIPPED) {
+            return back()->with('gagal', 'Hanya pesanan yang sedang dikirim yang dapat diselesaikan.');
+        }
+
+        DB::transaction(function () use ($order) {
+            $order->update(['status' => Order::STATUS_COMPLETED]);
+
+            if ($order->shipment) {
+                $order->shipment->update(['delivered_at' => now()]);
+            }
+        });
+
+        return back()->with('sukses', 'Terima kasih! Pesanan telah dikonfirmasi selesai.');
+    }
+
     public function simpanUlasan(Request $request, Order $order)
     {
         abort_if($order->user_id !== Auth::id(), 403);

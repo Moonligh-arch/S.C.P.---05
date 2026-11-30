@@ -102,8 +102,7 @@
                             <span class="badge bg-{{ $order->status_badge }}">{{ $order->status_label }}</span>
                             @if($order->shipment)
                                 <div class="text-muted mt-1" style="font-size: .75rem;">
-                                    {{ $order->shipment->courier }}:
-                                    {{ $order->shipment->tracking_number ?? 'Resi belum tersedia' }}
+                                    {{ $order->shipment->courier }}: {{ $order->shipment->tracking_number }}
                                 </div>
                             @endif
                         </td>
@@ -126,9 +125,40 @@
                                     </form>
                                 </div>
                             @elseif($order->status === \App\Models\Order::STATUS_PAID)
-                                <a href="{{ route('admin.pengiriman.index') }}" class="btn btn-primary btn-sm">
-                                    <i class="bi bi-truck"></i> Atur Pengiriman
-                                </a>
+                                <button type="button" class="btn btn-primary btn-sm"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#shipModal-{{ $order->id }}">
+                                    <i class="bi bi-truck"></i> Input Resi
+                                </button>
+
+                                {{-- Modal Input Kurir & Resi --}}
+                                <div class="modal fade text-start" id="shipModal-{{ $order->id }}" tabindex="-1">
+                                    <div class="modal-dialog">
+                                        <form action="{{ route('admin.orders.ship', $order) }}" method="POST" class="modal-content">
+                                            @csrf
+                                            <div class="modal-header">
+                                                <h6 class="modal-title fw-bold">Kirim Pesanan {{ $order->order_code }}</h6>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <div class="mb-3">
+                                                    <label class="form-label fw-semibold">Kurir Pengiriman <span class="text-danger">*</span></label>
+                                                    <input type="text" name="courier" class="form-control"
+                                                           placeholder="Contoh: JNE, J&T, SiCepat" required>
+                                                </div>
+                                                <div class="mb-0">
+                                                    <label class="form-label fw-semibold">Nomor Resi <span class="text-danger">*</span></label>
+                                                    <input type="text" name="tracking_number" class="form-control"
+                                                           placeholder="Masukkan nomor resi pengiriman" required>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Batal</button>
+                                                <button type="submit" class="btn btn-primary">Simpan & Kirim</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
                             @else
                                 <span class="text-muted small">-</span>
                             @endif
