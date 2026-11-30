@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Order;
 use App\Models\Payment;
-use App\Models\Shipment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -74,33 +73,4 @@ class OrderController extends Controller
         return back()->with('sukses', 'Bukti pembayaran ditolak. Status pesanan dikembalikan ke Belum Bayar.');
     }
 
-    public function ship(Request $request, Order $order)
-    {
-        if ($order->status !== Order::STATUS_PAID) {
-            return back()->with('gagal', 'Hanya pesanan yang sudah dibayar (Diproses) yang dapat dikirim.');
-        }
-
-        $request->validate([
-            'courier' => 'required|string|max:100',
-            'tracking_number' => 'required|string|max:100',
-        ], [
-            'courier.required' => 'Nama kurir wajib diisi.',
-            'tracking_number.required' => 'Nomor resi wajib diisi.',
-        ]);
-
-        DB::transaction(function () use ($request, $order) {
-            Shipment::updateOrCreate(
-                ['order_id' => $order->id],
-                [
-                    'courier' => $request->courier,
-                    'tracking_number' => $request->tracking_number,
-                    'shipped_at' => now(),
-                ]
-            );
-
-            $order->update(['status' => Order::STATUS_SHIPPED]);
-        });
-
-        return back()->with('sukses', 'Resi pengiriman untuk pesanan ' . $order->order_code . ' berhasil disimpan.');
-    }
 }

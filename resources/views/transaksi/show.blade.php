@@ -51,11 +51,16 @@
                         <i class="bi bi-x-octagon me-1"></i>
                         Pesanan ini telah dibatalkan karena melewati batas waktu pembayaran 24 jam. Stok produk telah dikembalikan.
                     </div>
-                @elseif($order->status === \App\Models\Order::STATUS_SHIPPED && $order->shipment)
+                @elseif($order->shipment)
                     <div class="alert alert-secondary mb-0">
                         <i class="bi bi-truck me-1"></i>
-                        Pesanan sedang dikirim via <strong>{{ $order->shipment->courier }}</strong>
-                        (No. Resi: <strong>{{ $order->shipment->tracking_number }}</strong>).
+                        Status pengiriman:
+                        <strong>{{ \App\Models\Shipment::statusLabels()[$order->shipment->status] ?? $order->shipment->status }}</strong>
+                        via <strong>{{ $order->shipment->courier }}</strong>.
+                        @if($order->shipment->tracking_number)
+                            No. Resi: <strong>{{ $order->shipment->tracking_number }}</strong>.
+                        @endif
+                        <a href="{{ route('pengiriman.status.index') }}" class="alert-link ms-1">Lihat pelacakan</a>
                     </div>
                 @endif
 
@@ -150,7 +155,7 @@
                 </div>
                 <div class="d-flex justify-content-between small mb-2">
                     <span class="text-muted">Ongkos Kirim</span>
-                    <span class="text-success">Gratis (Rp 0)</span>
+                    <span>{{ formatRupiah($order->shipping_cost) }}</span>
                 </div>
                 <div class="d-flex justify-content-between fw-bold">
                     <span>Total</span>
