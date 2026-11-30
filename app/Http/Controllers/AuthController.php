@@ -35,6 +35,11 @@ class AuthController extends Controller
                     ->with('sukses', 'Selamat datang kembali, Admin!');
             }
 
+            if ($user->isKurir()) {
+                return redirect()->intended(route('kurir.pengiriman.index'))
+                    ->with('sukses', 'Selamat datang, Kurir!');
+            }
+
             return redirect()->intended(route('katalog.index'))
                 ->with('sukses', 'Berhasil login!');
         }

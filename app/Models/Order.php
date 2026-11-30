@@ -25,6 +25,8 @@ class Order extends Model
         'payment_method',
         'subtotal',
         'shipping_cost',
+        'shipping_method_id',
+        'shipping_service',
         'total_amount',
         'recipient_name',
         'recipient_phone',
@@ -105,6 +107,11 @@ class Order extends Model
     public function shipment(): HasOne
     {
         return $this->hasOne(Shipment::class, 'order_id');
+    }
+
+    public function shippingMethod(): BelongsTo
+    {
+        return $this->belongsTo(ShippingMethod::class);
     }
 
     public function stockTransactions(): HasMany
