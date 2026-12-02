@@ -68,11 +68,9 @@ class PengirimanController extends Controller
                 'integer',
                 Rule::exists('users', 'id')->where('role', User::ROLE_KURIR),
             ],
-            'tracking_number' => ['required', 'string', 'max:100'],
         ], [
             'courier_user_id.required' => 'Pilih akun kurir yang akan menerima paket.',
             'courier_user_id.exists' => 'Akun kurir tidak valid.',
-            'tracking_number.required' => 'Nomor resi wajib diisi.',
         ]);
 
         $handedOff = DB::transaction(function () use ($data, $order) {
@@ -87,9 +85,12 @@ class PengirimanController extends Controller
                 return false;
             }
 
+            $trackingNumber = 'SCP-' . now()->format('Ymd') . '-'
+                . str_pad((string) $shipment->id, 6, '0', STR_PAD_LEFT);
+
             $shipment->update([
                 'courier_user_id' => $data['courier_user_id'],
-                'tracking_number' => $data['tracking_number'],
+                'tracking_number' => $trackingNumber,
                 'status' => Shipment::STATUS_HANDED_TO_COURIER,
                 'shipped_at' => now(),
             ]);

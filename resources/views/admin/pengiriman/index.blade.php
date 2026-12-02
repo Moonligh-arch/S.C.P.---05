@@ -91,11 +91,6 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="mb-2">
-                                    <label class="form-label small fw-semibold" for="tracking-{{ $order->id }}">Nomor resi</label>
-                                    <input id="tracking-{{ $order->id }}" name="tracking_number" type="text"
-                                           class="form-control form-control-sm" maxlength="100" required>
-                                </div>
                                 <button type="submit" class="btn btn-success btn-sm w-100">
                                     <i class="bi bi-box-arrow-up-right"></i> Serahkan ke Kurir
                                 </button>
