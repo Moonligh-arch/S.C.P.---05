@@ -94,8 +94,8 @@
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end">
                                 <li><a class="dropdown-item" href="{{ route('profil.index') }}"><i class="bi bi-person"></i> Profil</a></li>
-                                <li><a class="dropdown-item" href="{{ route('transaksi.index') }}"><i class="bi bi-bag-check"></i> Transaksi</a></li>
                                 @if(auth()->user()->isPembeli())
+                                    <li><a class="dropdown-item" href="{{ route('transaksi.index') }}"><i class="bi bi-bag-check"></i> Transaksi</a></li>
                                     <li><a class="dropdown-item" href="{{ route('pengiriman.status.index') }}"><i class="bi bi-truck"></i> Status Pengiriman</a></li>
                                 @endif
                                 <li><hr class="dropdown-divider"></li>

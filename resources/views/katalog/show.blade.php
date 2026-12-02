@@ -198,20 +198,22 @@
                                     <div class="text-primary fw-bold fs-5">{{ formatRupiah($v->harga) }}</div>
                                 </div>
 
-                                @if($v->stok > 0)
-                                    <form action="{{ route('checkout.create') }}" method="GET" class="d-flex align-items-center gap-2">
-                                        <input type="hidden" name="product_variant_id" value="{{ $v->id }}">
-                                        <input type="number" name="quantity" value="1" min="1" max="{{ $v->stok }}"
-                                               class="form-control form-control-sm text-center" style="width: 66px;"
-                                               aria-label="Jumlah beli">
-                                        <button type="submit" class="btn btn-primary px-3">
-                                            <i class="bi bi-cart-check"></i> Beli Sekarang
+                                @if(!auth()->check() || auth()->user()->role !== \App\Models\User::ROLE_ADMIN)
+                                    @if($v->stok > 0)
+                                        <form action="{{ route('checkout.create') }}" method="GET" class="d-flex align-items-center gap-2">
+                                            <input type="hidden" name="product_variant_id" value="{{ $v->id }}">
+                                            <input type="number" name="quantity" value="1" min="1" max="{{ $v->stok }}"
+                                                   class="form-control form-control-sm text-center" style="width: 66px;"
+                                                   aria-label="Jumlah beli">
+                                            <button type="submit" class="btn btn-primary px-3">
+                                                <i class="bi bi-cart-check"></i> Beli Sekarang
+                                            </button>
+                                        </form>
+                                    @else
+                                        <button class="btn btn-secondary px-3" disabled>
+                                            <i class="bi bi-x-circle"></i> Habis
                                         </button>
-                                    </form>
-                                @else
-                                    <button class="btn btn-secondary px-3" disabled>
-                                        <i class="bi bi-x-circle"></i> Habis
-                                    </button>
+                                    @endif
                                 @endif
                             </div>
                         </div>
