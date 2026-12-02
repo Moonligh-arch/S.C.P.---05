@@ -1,7 +1,7 @@
+<<<<<<<<< Temporary merge branch 1
+=========
 <<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 468df9d4a82948efa2e3195c8ed29628e62543f2
+>>>>>>>>> Temporary merge branch 2
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
@@ -63,4 +63,16 @@ The Laravel framework is open-sourced software licensed under the [MIT license](
 =======
 # S.C.P.---05
 E-commerce berbasis web untuk penjualan smartphone berbagai brand. Pengguna dapat mencari, melihat detail, dan membeli produk. Admin dapat mengelola produk, stok, harga, pesanan, serta memantau laporan penjualan melalui dashboard.
->>>>>>> 1f497e4af40816892cbde27ed83ca089cbc2d9c6
+
+## Pengiriman
+
+Admin mengelola pilihan ekspedisi, ongkos kirim, dan estimasi hari melalui menu **Kelola Pengiriman**. Setelah pembayaran diverifikasi, admin menandai pesanan sedang dipacking lalu menugaskan akun kurir saat menyerahkan paket. Kurir memperbarui tahapan dan lokasi paket; pelanggan dapat melihat riwayatnya di **Status Pengiriman**.
+
+Untuk membuat akun uji kurir dan pilihan ekspedisi awal, jalankan:
+
+```sh
+php artisan migrate --seed
+```
+
+Akun kurir uji: `kurir@scp05.com` / `password`. Gunakan hanya untuk pengembangan dan pengujian.
+

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class VarianProduk extends Model
 {
@@ -65,16 +66,17 @@ class VarianProduk extends Model
         };
     }
 
+    public function orderItems(): HasMany
+    {
+        return $this->hasMany(OrderItem::class, 'varian_produk_id');
+    }
+
     /**
      * Cek apakah varian bisa dihapus.
-     * Saat ini selalu true. Nanti modul Transaksi bisa override logic ini
-     * untuk mengecek apakah varian sudah pernah dipesan.
-     *
-     * TODO: tambahkan pengecekan relasi detailPesanan oleh tim Transaksi
      */
     public function bisaDihapus(): bool
     {
-        return true;
+        return ! $this->orderItems()->exists();
     }
 
     /**
