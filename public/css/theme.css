@@ -1,0 +1,463 @@
+/* ==========================================================
+   SCP-05 Smartphone Store — Minimalist White Frosted Glass
+   Clean off-white glassmorphism with subtle sky-blue accents
+   ========================================================== */
+
+:root {
+    --ink: #0f172a;
+    --ink-soft: #334155;
+    --ink-muted: #64748b;
+
+    --sky-accent: #0284c7;
+    --sky-bright: #0ea5e9;
+    --sky-soft: rgba(14, 165, 233, 0.10);
+
+    --glass-frame-bg: rgba(255, 255, 255, 0.72);
+    --glass-card-bg: rgba(255, 255, 255, 0.78);
+    --glass-card-hover: rgba(255, 255, 255, 0.94);
+    --glass-pill-bg: rgba(255, 255, 255, 0.65);
+    --glass-border: rgba(15, 23, 42, 0.08);
+    --glass-border-strong: rgba(255, 255, 255, 0.92);
+    --glass-hairline: rgba(15, 23, 42, 0.08);
+    --glass-shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #f6f8fb;
+    background-image:
+        radial-gradient(ellipse 65% 50% at 15% 10%, rgba(186, 230, 253, 0.45), transparent 65%),
+        radial-gradient(ellipse 55% 45% at 88% 15%, rgba(224, 242, 254, 0.55), transparent 60%),
+        radial-gradient(ellipse 50% 45% at 75% 85%, rgba(241, 245, 249, 0.7), transparent 60%),
+        linear-gradient(180deg, #ffffff 0%, #f4f7fb 55%, #eef3f9 100%);
+    background-attachment: fixed;
+}
+
+.text-ink {
+    color: var(--ink) !important;
+}
+
+.text-ink-soft {
+    color: var(--ink-soft) !important;
+}
+
+.text-ink-muted {
+    color: var(--ink-muted) !important;
+}
+
+.price-accent {
+    color: var(--sky-accent) !important;
+    font-weight: 700;
+}
+
+/* ==========================================================
+   FROSTED GLASS HERO FRAME (Minimalist White)
+   ========================================================== */
+.glass-frame {
+    background: var(--glass-frame-bg);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    border: 1px solid var(--glass-border-strong);
+    outline: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: var(--glass-shadow);
+    overflow: hidden;
+    position: relative;
+}
+
+.glass-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 28px;
+    border-bottom: 1px solid var(--glass-hairline);
+    flex-wrap: wrap;
+}
+
+.glass-topbar-standalone {
+    background: var(--glass-frame-bg);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    margin-bottom: 24px;
+}
+
+.glass-brand {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.glass-brand i {
+    color: var(--sky-accent);
+}
+
+.glass-brand:hover {
+    color: var(--sky-accent);
+}
+
+/* Pill Navigation Tengah */
+.glass-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(241, 245, 249, 0.8);
+    border: 1px solid var(--glass-border);
+    flex-wrap: wrap;
+}
+
+.glass-nav-pill a,
+.glass-nav-pill button {
+    color: var(--ink-muted);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.88rem;
+    padding: 7px 16px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: transparent;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.glass-nav-pill a:hover,
+.glass-nav-pill button:hover {
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.glass-nav-pill a.active,
+.glass-nav-pill button.active {
+    color: var(--ink);
+    background: #ffffff;
+    border-color: var(--glass-border);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+/* Tombol Aksi Kanan di Topbar */
+.glass-action-pill {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.88rem;
+    padding: 8px 20px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.glass-action-pill:hover {
+    color: var(--sky-accent);
+    border-color: rgba(14, 165, 233, 0.35);
+    background: #ffffff;
+}
+
+/* ==========================================================
+   HERO CONTENT
+   ========================================================== */
+.glass-hero-body {
+    padding: 48px 36px 32px;
+    position: relative;
+}
+
+.hero-headline {
+    font-size: clamp(2.4rem, 5vw, 3.9rem);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 24px;
+}
+
+.hero-subline {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--ink-muted);
+    border-left: 1px solid var(--glass-hairline);
+    padding-left: 16px;
+    position: relative;
+}
+
+.hero-subline::before {
+    content: '';
+    position: absolute;
+    left: -3px;
+    top: 4px;
+    width: 5px;
+    height: 5px;
+    background: var(--sky-accent);
+    border-radius: 1px;
+}
+
+/* Tombol CTA Utama: Clean Sky Blue Pill */
+.btn-sky-pill {
+    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+    color: #ffffff;
+    border: 1px solid rgba(2, 132, 199, 0.25);
+    border-radius: 999px;
+    padding: 10px 24px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 8px 20px rgba(14, 165, 233, 0.22);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-sky-pill:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+    box-shadow: 0 12px 24px rgba(14, 165, 233, 0.30);
+}
+
+.btn-glass-pill {
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--ink);
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    border-radius: 999px;
+    padding: 10px 24px;
+    font-weight: 500;
+    font-size: 0.92rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.btn-glass-pill:hover {
+    color: var(--sky-accent);
+    background: #ffffff;
+    border-color: rgba(14, 165, 233, 0.35);
+}
+
+/* Mini Feature Cards di Bawah Hero */
+.hero-mini-card {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 16px;
+    padding: 18px 20px;
+    height: 100%;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-mini-card:hover {
+    transform: translateY(-3px);
+    background: #ffffff;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+}
+
+.hero-mini-card h6 {
+    color: var(--ink);
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.hero-mini-card p {
+    color: var(--ink-muted);
+    font-size: 0.82rem;
+    margin-bottom: 0;
+}
+
+.hero-hairline-divider {
+    border-top: 1px solid var(--glass-hairline);
+    margin-top: 32px;
+    padding-top: 24px;
+}
+
+.scroll-down-hint {
+    color: var(--ink-muted);
+    font-size: 0.82rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+}
+
+.scroll-down-hint:hover {
+    color: var(--ink);
+}
+
+/* ==========================================================
+   KARTU KATALOG & KOMPONEN FROSTED WHITE
+   ========================================================== */
+.glass-panel {
+    background: var(--glass-card-bg);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--glass-border-strong);
+    outline: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    color: var(--ink);
+}
+
+.card-produk {
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    overflow: hidden;
+    color: var(--ink);
+}
+
+.card-produk:hover {
+    transform: translateY(-6px);
+    background: #ffffff !important;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.10);
+}
+
+.card-produk .img-wrap {
+    background: #f8fafc;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 1rem;
+    position: relative;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.card-produk .img-wrap img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* Input & Select */
+.glass-panel .form-control,
+.glass-panel .form-select {
+    background-color: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    color: var(--ink);
+    border-radius: 12px;
+}
+
+.glass-panel .form-control::placeholder {
+    color: #94a3b8;
+}
+
+.glass-panel .form-control:focus,
+.glass-panel .form-select:focus {
+    background-color: #ffffff;
+    border-color: var(--sky-bright);
+    color: var(--ink);
+    box-shadow: 0 0 0 0.2rem rgba(14, 165, 233, 0.15);
+}
+
+/* Active filter tags */
+.aktif-filter-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: #ffffff;
+    border: 1px solid rgba(14, 165, 233, 0.35);
+    color: var(--sky-accent);
+    border-radius: 999px;
+    padding: 0.25rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.aktif-filter-tag a {
+    color: var(--ink-muted);
+    text-decoration: none;
+}
+
+/* Dropdown menu */
+.dropdown-menu {
+    background: #ffffff;
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.10);
+}
+
+.dropdown-item {
+    color: var(--ink-soft);
+    border-radius: 8px;
+}
+
+.dropdown-item:hover {
+    background: var(--sky-soft);
+    color: var(--sky-accent);
+}
+
+/* Admin & Generic Card */
+.card:not(.card-produk),
+.card-clean {
+    background: rgba(255, 255, 255, 0.92) !important;
+    color: var(--ink) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+
+/* Breadcrumb */
+.breadcrumb-glass .breadcrumb-item,
+.breadcrumb-glass .breadcrumb-item a {
+    color: var(--ink-muted);
+    text-decoration: none;
+}
+
+.breadcrumb-glass .breadcrumb-item.active {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+/* Footer */
+.glass-footer {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--glass-hairline);
+    color: var(--ink-muted);
+}
+
+/* Pagination */
+.pagination .page-link {
+    background: #ffffff;
+    border-color: var(--glass-border);
+    color: var(--ink-soft);
+}
+
+.pagination .page-item.active .page-link {
+    background: var(--sky-accent);
+    border-color: var(--sky-accent);
+    color: #ffffff;
+}
