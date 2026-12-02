@@ -14,8 +14,8 @@ return new class extends Migration
             $table->foreignId('merek_id')->constrained('merek')->restrictOnDelete();
             $table->string('nama', 255);
             $table->enum('kategori', KategoriProduk::values());
-            $table->text('deskripsi')->nullable(); // Berisi deskripsi sekaligus spesifikasi produk
-            $table->string('gambar', 255)->nullable(); // Path file gambar di storage
+            $table->text('deskripsi')->nullable();
+            $table->string('gambar', 255)->nullable();
             $table->timestamps();
         });
     }

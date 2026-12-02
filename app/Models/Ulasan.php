@@ -23,25 +23,16 @@ class Ulasan extends Model
         ];
     }
 
-    /**
-     * Relasi: ulasan milik satu produk.
-     */
     public function produk(): BelongsTo
     {
         return $this->belongsTo(Produk::class, 'produk_id');
     }
 
-    /**
-     * Relasi: ulasan ditulis oleh satu user.
-     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    /**
-     * Render bintang sebagai string unicode (★ / ☆).
-     */
     public function getBintangAttribute(): string
     {
         return str_repeat('★', $this->rating) . str_repeat('☆', 5 - $this->rating);

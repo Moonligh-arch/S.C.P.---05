@@ -13,8 +13,6 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Alias middleware role untuk proteksi halaman admin
-        // TODO: ganti dengan middleware dari modul Profil jika sudah ada
         $middleware->alias([
             'role' => CekRole::class,
         ]);

@@ -18,7 +18,6 @@ return new class extends Migration
             $table->unsignedInteger('stok')->default(0);
             $table->timestamps();
 
-            // Kombinasi unik: satu produk tidak boleh punya varian duplikat
             $table->unique(['produk_id', 'ram', 'penyimpanan', 'warna'], 'varian_unik');
         });
     }

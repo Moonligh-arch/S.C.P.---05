@@ -9,9 +9,6 @@ enum KategoriProduk: string
     case EntryLevel = 'Entry-level';
     case Gaming = 'Gaming';
 
-    /**
-     * Label manusiawi untuk ditampilkan di view / dropdown.
-     */
     public function label(): string
     {
         return match ($this) {
@@ -22,11 +19,6 @@ enum KategoriProduk: string
         };
     }
 
-    /**
-     * Mengambil semua nilai string enum.
-     *
-     * @return array<string>
-     */
     public static function values(): array
     {
         return array_column(self::cases(), 'value');

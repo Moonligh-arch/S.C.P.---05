@@ -23,9 +23,6 @@ class SpesifikasiProduk extends Model
         ];
     }
 
-    /**
-     * Relasi: spesifikasi milik satu produk.
-     */
     public function produk(): BelongsTo
     {
         return $this->belongsTo(Produk::class, 'produk_id');

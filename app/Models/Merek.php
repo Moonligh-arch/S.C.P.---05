@@ -11,18 +11,11 @@ class Merek extends Model
 
     protected $fillable = ['nama'];
 
-    /**
-     * Relasi: satu merek punya banyak produk.
-     */
     public function produk(): HasMany
     {
         return $this->hasMany(Produk::class, 'merek_id');
     }
 
-    /**
-     * Cek apakah merek masih dipakai oleh produk.
-     * Digunakan sebelum hapus supaya tidak error FK.
-     */
     public function bisaDihapus(): bool
     {
         return $this->produk()->count() === 0;

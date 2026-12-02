@@ -12,11 +12,10 @@ return new class extends Migration
             $table->id();
             $table->foreignId('produk_id')->constrained('produk')->cascadeOnDelete();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
-            $table->tinyInteger('rating')->unsigned(); // 1–5
+            $table->tinyInteger('rating')->unsigned();
             $table->text('komentar')->nullable();
             $table->timestamps();
 
-            // Satu user hanya bisa ulasan sekali per produk
             $table->unique(['produk_id', 'user_id'], 'ulasan_unik');
         });
     }

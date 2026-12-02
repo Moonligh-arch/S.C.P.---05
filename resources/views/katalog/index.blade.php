@@ -16,9 +16,14 @@
     }
     .badge-habis {
         position: absolute; bottom: .65rem; left: 50%; transform: translateX(-50%);
-        background: rgba(220, 53, 69, 0.92); color: #fff;
+        background: rgba(220, 53, 69, 0.94); color: #fff;
         font-size: .72rem; font-weight: 600;
-        padding: .25rem .8rem; border-radius: 999px;
+        padding: .28rem .85rem; border-radius: 999px;
+        box-shadow: 0 4px 12px rgba(220, 53, 69, 0.25);
+    }
+    .card-produk.habis .img-wrap img {
+        opacity: .55;
+        filter: grayscale(25%);
     }
     .stars-sm { color: #f59e0b; font-size: .8rem; }
     .price-sky { color: #0284c7; font-weight: 700; font-size: 1.08rem; }
@@ -33,17 +38,13 @@
 </style>
 @endpush
 
-{{-- ===== BINGKAI KACA HERO (Minimalis Putih) ===== --}}
 @section('hero_frame')
 <section class="container pt-4 pb-2">
     <div class="glass-frame">
-        {{-- Topbar di dalam bingkai kaca --}}
         @include('layouts.partials.topbar')
 
-        {{-- Isi Hero --}}
         <div class="glass-hero-body">
             <div class="row align-items-center g-4">
-                {{-- Kiri: Headline + CTA Pills --}}
                 <div class="col-lg-7">
                     <h1 class="hero-headline">
                         Smartphones<br>
@@ -60,7 +61,6 @@
                     </div>
                 </div>
 
-                {{-- Kanan: Deskripsi ringkas dengan hairline --}}
                 <div class="col-lg-5">
                     <div class="hero-subline">
                         Temukan smartphone pilihan dari berbagai merek ternama.
@@ -70,7 +70,6 @@
                 </div>
             </div>
 
-            {{-- Baris Bawah di dalam Bingkai Kaca --}}
             <div class="hero-hairline-divider">
                 <div class="row align-items-end g-4">
                     <div class="col-lg-5 d-flex flex-column justify-content-between gap-4">
@@ -121,7 +120,6 @@
 
 @section('content')
 
-{{-- ===== FILTER & PENCARIAN ===== --}}
 <div id="filter-merek" class="glass-panel p-3 p-md-4 mb-4">
     <form method="GET" action="{{ route('katalog.index') }}#daftar-produk">
         <div class="row g-3 align-items-end">
@@ -181,7 +179,6 @@
     </form>
 </div>
 
-{{-- ===== ACTIVE FILTER TAGS ===== --}}
 @if($cari || $merekId || $kategori)
 <div class="d-flex flex-wrap gap-2 mb-3 align-items-center">
     <span class="small text-ink-muted">Filter aktif:</span>
@@ -207,7 +204,6 @@
 </div>
 @endif
 
-{{-- ===== INFO HASIL ===== --}}
 <div id="daftar-produk" class="d-flex justify-content-between align-items-center mb-3">
     <h5 class="fw-semibold text-ink mb-0">Daftar Smartphone</h5>
     <p class="text-ink-muted small mb-0">
@@ -216,11 +212,10 @@
     </p>
 </div>
 
-{{-- ===== GRID PRODUK FROSTED WHITE ===== --}}
 <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 mb-5">
     @forelse($produk as $p)
         <div class="col">
-            <div class="card card-produk h-100">
+            <div class="card card-produk h-100 {{ $p->total_stok === 0 ? 'habis' : '' }}">
                 <div class="img-wrap">
                     <img src="{{ $p->gambar_url }}" alt="{{ $p->nama }}" loading="lazy">
                     <span class="badge-merek">{{ $p->merek->nama }}</span>
@@ -260,14 +255,33 @@
                     </div>
 
                     <div class="mt-auto">
-                        <div class="text-ink-muted" style="font-size:.72rem;">Mulai dari</div>
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="text-ink-muted" style="font-size:.72rem;">Mulai dari</span>
+                            @if($p->total_stok === 0)
+                                <span class="badge rounded-pill bg-danger-subtle text-danger border border-danger-subtle" style="font-size:.7rem;">
+                                    Stok Habis (0)
+                                </span>
+                            @elseif($p->total_stok <= 5)
+                                <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis border border-warning-subtle" style="font-size:.7rem;">
+                                    Sisa {{ $p->total_stok }} unit
+                                </span>
+                            @else
+                                <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle" style="font-size:.7rem;">
+                                    Stok {{ $p->total_stok }} unit
+                                </span>
+                            @endif
+                        </div>
                         <div class="price-sky">{{ formatRupiah($p->harga_mulai) }}</div>
                     </div>
                 </div>
 
                 <div class="card-footer bg-transparent border-0 pt-0 pb-3 px-3">
                     <a href="{{ route('katalog.show', $p) }}" class="btn-glass-pill w-100 justify-content-center py-1" style="font-size:.84rem;">
-                        <i class="bi bi-eye"></i> Lihat Detail
+                        @if($p->total_stok === 0)
+                            <i class="bi bi-x-circle text-danger"></i> Stok Habis &bull; Detail
+                        @else
+                            <i class="bi bi-eye"></i> Lihat Detail
+                        @endif
                     </a>
                 </div>
             </div>
@@ -286,12 +300,10 @@
     @endforelse
 </div>
 
-{{-- ===== PAGINATION ===== --}}
 <div class="d-flex justify-content-center mb-5">
     {{ $produk->links() }}
 </div>
 
-{{-- ===== TENTANG KAMI ===== --}}
 <section id="tentang-kami" class="glass-panel p-4 mb-3">
     <div class="row align-items-center g-3">
         <div class="col-md-8">

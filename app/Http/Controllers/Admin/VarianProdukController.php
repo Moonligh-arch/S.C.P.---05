@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\VarianProdukRequest;
 use App\Models\Produk;
+use App\Models\StockTransaction;
 use App\Models\VarianProduk;
+use Illuminate\Support\Facades\DB;
 
 class VarianProdukController extends Controller
 {
@@ -23,7 +25,19 @@ class VarianProdukController extends Controller
 
     public function store(VarianProdukRequest $request, Produk $produk)
     {
-        $produk->varian()->create($request->validated());
+        DB::transaction(function () use ($request, $produk) {
+            $varian = $produk->varian()->create($request->validated());
+
+            if ($varian->stok > 0) {
+                StockTransaction::create([
+                    'varian_produk_id' => $varian->id,
+                    'order_id' => null,
+                    'type' => StockTransaction::TYPE_IN,
+                    'quantity' => $varian->stok,
+                    'notes' => 'Stok awal saat penambahan varian baru oleh Admin',
+                ]);
+            }
+        });
 
         return redirect()->route('admin.produk.varian.index', $produk)
             ->with('sukses', 'Varian berhasil ditambahkan.');
@@ -38,7 +52,25 @@ class VarianProdukController extends Controller
 
     public function update(VarianProdukRequest $request, VarianProduk $varian)
     {
-        $varian->update($request->validated());
+        DB::transaction(function () use ($request, $varian) {
+            $locked = VarianProduk::whereKey($varian->id)->lockForUpdate()->firstOrFail();
+            $stokLama = $locked->stok;
+            $data = $request->validated();
+
+            $locked->update($data);
+            $selisih = $locked->stok - $stokLama;
+
+            if ($selisih !== 0) {
+                StockTransaction::create([
+                    'varian_produk_id' => $locked->id,
+                    'order_id' => null,
+                    'type' => $selisih > 0 ? StockTransaction::TYPE_IN : StockTransaction::TYPE_OUT,
+                    'quantity' => abs($selisih),
+                    'notes' => ($selisih > 0 ? 'Penambahan stok oleh Admin' : 'Penyesuaian stok oleh Admin')
+                        . ' (' . $stokLama . ' -> ' . $locked->stok . ')',
+                ]);
+            }
+        });
 
         return redirect()->route('admin.produk.varian.index', $varian->produk_id)
             ->with('sukses', 'Varian berhasil diperbarui.');
@@ -46,7 +78,7 @@ class VarianProdukController extends Controller
 
     public function destroy(VarianProduk $varian)
     {
-        if (!$varian->bisaDihapus()) {
+        if (! $varian->bisaDihapus()) {
             return back()->with('gagal', 'Varian tidak bisa dihapus karena sudah pernah dipesan.');
         }
 

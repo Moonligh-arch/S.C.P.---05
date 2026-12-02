@@ -14,7 +14,6 @@
 
 <div class="row g-4">
     <div class="col-lg-7">
-        {{-- Status & Countdown --}}
         <div class="card border shadow-sm mb-4">
             <div class="card-body p-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
@@ -82,7 +81,6 @@
             </div>
         </div>
 
-        {{-- Form Upload Bukti Transfer --}}
         @if($order->status === \App\Models\Order::STATUS_PENDING)
             <div class="card border shadow-sm mb-4">
                 <div class="card-header bg-white py-3">
@@ -109,7 +107,6 @@
             </div>
         @endif
 
-        {{-- Preview Bukti Pembayaran Terakhir --}}
         @if($order->latestPayment)
             <div class="card border shadow-sm">
                 <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
@@ -125,7 +122,6 @@
         @endif
     </div>
 
-    {{-- Ringkasan Pesanan & Alamat --}}
     <div class="col-lg-5">
         <div class="card border shadow-sm mb-4">
             <div class="card-header bg-white py-3">

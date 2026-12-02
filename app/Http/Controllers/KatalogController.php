@@ -9,15 +9,12 @@ use Illuminate\Http\Request;
 
 class KatalogController extends Controller
 {
-    /**
-     * Halaman katalog publik: grid produk dengan pencarian, filter merek & kategori, dan pagination.
-     */
     public function index(Request $request)
     {
         $cari     = $request->query('cari');
         $merekId  = $request->query('merek');
         $kategori = $request->query('kategori');
-        $sort     = $request->query('sort', 'terbaru'); // terbaru | harga_asc | harga_desc | nama_asc
+        $sort     = $request->query('sort', 'terbaru');
 
         $validKategori = $kategori ? KategoriProduk::tryFrom($kategori) : null;
 
@@ -31,7 +28,6 @@ class KatalogController extends Controller
             ->when($merekId, fn ($q, $v) => $q->where('merek_id', $v))
             ->when($validKategori, fn ($q, $v) => $q->where('kategori', $v->value));
 
-        // Sort
         match ($sort) {
             'harga_asc'  => $query->orderBy('varian_min_harga', 'asc'),
             'harga_desc' => $query->orderByRaw('varian_min_harga DESC NULLS LAST'),
@@ -43,7 +39,6 @@ class KatalogController extends Controller
         $merekList   = Merek::orderBy('nama')->get();
         $kategoriList = KategoriProduk::cases();
 
-        // Statistik cepat untuk banner
         $totalProduk = Produk::count();
         $totalMerek  = Merek::count();
 
@@ -60,9 +55,6 @@ class KatalogController extends Controller
         ));
     }
 
-    /**
-     * Halaman detail produk publik: gambar, deskripsi, spesifikasi, varian, ulasan, & produk terkait.
-     */
     public function show(Produk $produk)
     {
         $produk->load([
@@ -72,18 +64,16 @@ class KatalogController extends Controller
             'ulasan.user',
         ]);
 
-        // Rating rata-rata
         $ratingRata   = round($produk->ulasan->avg('rating') ?? 0, 1);
         $jumlahUlasan = $produk->ulasan->count();
 
-        // Distribusi rating (5 bintang ke bawah)
         $distribusiRating = collect(range(5, 1))->mapWithKeys(fn ($r) => [
             $r => $produk->ulasan->where('rating', $r)->count(),
         ]);
 
-        // Produk terkait (merek sama, kecuali diri sendiri)
         $produkTerkait = Produk::with('merek')
             ->withMin('varian', 'harga')
+            ->withSum('varian', 'stok')
             ->withAvg('ulasan', 'rating')
             ->withCount('ulasan')
             ->where('merek_id', $produk->merek_id)

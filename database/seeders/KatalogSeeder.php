@@ -7,20 +7,18 @@ use App\Models\Merek;
 use App\Models\Produk;
 use App\Models\VarianProduk;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class KatalogSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Merek Smartphone
         $daftarMerek = ['Xiaomi', 'POCO', 'OPPO', 'vivo', 'Samsung', 'Realme'];
         $merek = collect($daftarMerek)->mapWithKeys(fn ($nama) => [
             $nama => Merek::firstOrCreate(['nama' => $nama]),
         ]);
 
-        // 2. Data Produk Smartphone (deskripsi memuat ringkasan dan rincian spesifikasi)
         $dataProduk = [
-            // Xiaomi
             [
                 'nama' => 'Xiaomi 14 Ultra',
                 'merek' => 'Xiaomi',
@@ -40,11 +38,10 @@ class KatalogSeeder extends Seeder
                 'varian' => [
                     ['ram' => '6 GB', 'penyimpanan' => '128 GB', 'warna' => 'Midnight Black', 'harga' => 2399000, 'stok' => 20],
                     ['ram' => '8 GB', 'penyimpanan' => '256 GB', 'warna' => 'Ice Blue', 'harga' => 2799000, 'stok' => 12],
-                    ['ram' => '8 GB', 'penyimpanan' => '256 GB', 'warna' => 'Mint Green', 'harga' => 2799000, 'stok' => 0], // Stok habis
+                    ['ram' => '8 GB', 'penyimpanan' => '256 GB', 'warna' => 'Mint Green', 'harga' => 2799000, 'stok' => 0],
                 ],
             ],
 
-            // POCO
             [
                 'nama' => 'POCO F6 Pro',
                 'merek' => 'POCO',
@@ -53,7 +50,7 @@ class KatalogSeeder extends Seeder
                 'varian' => [
                     ['ram' => '12 GB', 'penyimpanan' => '256 GB', 'warna' => 'Black', 'harga' => 6499000, 'stok' => 15],
                     ['ram' => '16 GB', 'penyimpanan' => '512 GB', 'warna' => 'White', 'harga' => 7499000, 'stok' => 8],
-                    ['ram' => '16 GB', 'penyimpanan' => '1 TB', 'warna' => 'Black', 'harga' => 8499000, 'stok' => 3], // Stok menipis
+                    ['ram' => '16 GB', 'penyimpanan' => '1 TB', 'warna' => 'Black', 'harga' => 8499000, 'stok' => 3],
                 ],
             ],
             [
@@ -67,7 +64,6 @@ class KatalogSeeder extends Seeder
                 ],
             ],
 
-            // OPPO
             [
                 'nama' => 'OPPO Find X7 Ultra',
                 'merek' => 'OPPO',
@@ -89,7 +85,6 @@ class KatalogSeeder extends Seeder
                 ],
             ],
 
-            // vivo
             [
                 'nama' => 'vivo X100 Pro',
                 'merek' => 'vivo',
@@ -111,7 +106,6 @@ class KatalogSeeder extends Seeder
                 ],
             ],
 
-            // Samsung
             [
                 'nama' => 'Samsung Galaxy S24 Ultra',
                 'merek' => 'Samsung',
@@ -120,7 +114,7 @@ class KatalogSeeder extends Seeder
                 'varian' => [
                     ['ram' => '12 GB', 'penyimpanan' => '256 GB', 'warna' => 'Titanium Gray', 'harga' => 21999000, 'stok' => 8],
                     ['ram' => '12 GB', 'penyimpanan' => '512 GB', 'warna' => 'Titanium Black', 'harga' => 23999000, 'stok' => 5],
-                    ['ram' => '12 GB', 'penyimpanan' => '1 TB', 'warna' => 'Titanium Violet', 'harga' => 27999000, 'stok' => 1], // Stok menipis
+                    ['ram' => '12 GB', 'penyimpanan' => '1 TB', 'warna' => 'Titanium Violet', 'harga' => 27999000, 'stok' => 1],
                 ],
             ],
             [
@@ -131,11 +125,10 @@ class KatalogSeeder extends Seeder
                 'varian' => [
                     ['ram' => '8 GB', 'penyimpanan' => '128 GB', 'warna' => 'Awesome Navy', 'harga' => 5999000, 'stok' => 14],
                     ['ram' => '8 GB', 'penyimpanan' => '256 GB', 'warna' => 'Awesome Iceblue', 'harga' => 6499000, 'stok' => 11],
-                    ['ram' => '12 GB', 'penyimpanan' => '256 GB', 'warna' => 'Awesome Lilac', 'harga' => 6899000, 'stok' => 0], // Stok habis
+                    ['ram' => '12 GB', 'penyimpanan' => '256 GB', 'warna' => 'Awesome Lilac', 'harga' => 6899000, 'stok' => 0],
                 ],
             ],
 
-            // Realme
             [
                 'nama' => 'Realme GT 6',
                 'merek' => 'Realme',
@@ -158,18 +151,30 @@ class KatalogSeeder extends Seeder
             ],
         ];
 
-        // 3. Masukkan Produk dan Varian ke Database
         foreach ($dataProduk as $item) {
-            $produk = Produk::create([
-                'merek_id'  => $merek[$item['merek']]->id,
-                'kategori'  => $item['kategori'],
-                'nama'      => $item['nama'],
-                'deskripsi' => $item['deskripsi'],
-                'gambar'    => null, // Placeholder gambar digunakan saat gambar null
-            ]);
+            $produk = Produk::updateOrCreate(
+                ['nama' => $item['nama']],
+                [
+                    'merek_id'  => $merek[$item['merek']]->id,
+                    'kategori'  => $item['kategori'],
+                    'deskripsi' => $item['deskripsi'],
+                    'gambar'    => 'images/produk/' . Str::slug($item['nama']) . '.jpg',
+                ]
+            );
 
             foreach ($item['varian'] as $v) {
-                VarianProduk::create(array_merge($v, ['produk_id' => $produk->id]));
+                VarianProduk::updateOrCreate(
+                    [
+                        'produk_id'   => $produk->id,
+                        'ram'         => $v['ram'],
+                        'penyimpanan' => $v['penyimpanan'],
+                        'warna'       => $v['warna'],
+                    ],
+                    [
+                        'harga' => $v['harga'],
+                        'stok'  => $v['stok'],
+                    ]
+                );
             }
         }
     }

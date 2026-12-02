@@ -9,17 +9,11 @@ use Illuminate\Http\Request;
 
 class SpesifikasiController extends Controller
 {
-    /**
-     * Form tambah spesifikasi (di dalam halaman produk).
-     */
     public function create(Produk $produk)
     {
         return view('admin.katalog.spesifikasi.create', compact('produk'));
     }
 
-    /**
-     * Simpan spesifikasi baru.
-     */
     public function store(Request $request, Produk $produk)
     {
         $data = $request->validate([
@@ -38,18 +32,12 @@ class SpesifikasiController extends Controller
             ->with('sukses', 'Spesifikasi berhasil ditambahkan.');
     }
 
-    /**
-     * Form edit spesifikasi.
-     */
     public function edit(SpesifikasiProduk $spesifikasi)
     {
         $produk = $spesifikasi->produk;
         return view('admin.katalog.spesifikasi.edit', compact('spesifikasi', 'produk'));
     }
 
-    /**
-     * Update spesifikasi.
-     */
     public function update(Request $request, SpesifikasiProduk $spesifikasi)
     {
         $data = $request->validate([
@@ -65,9 +53,6 @@ class SpesifikasiController extends Controller
             ->with('sukses', 'Spesifikasi berhasil diperbarui.');
     }
 
-    /**
-     * Hapus spesifikasi.
-     */
     public function destroy(SpesifikasiProduk $spesifikasi)
     {
         $produkId = $spesifikasi->produk_id;

@@ -19,7 +19,6 @@
 
 <div class="row g-4">
 
-    {{-- ===== Kolom Kiri: Gambar & Info Singkat ===== --}}
     <div class="col-md-4">
         <div class="card shadow-sm border-0 mb-3">
             <img src="{{ $produk->gambar_url }}" alt="{{ $produk->nama }}"
@@ -35,7 +34,6 @@
             </div>
         </div>
 
-        {{-- Deskripsi --}}
         <div class="card shadow-sm border-0">
             <div class="card-header bg-white py-3">
                 <h5 class="mb-0"><i class="bi bi-card-text text-primary"></i> Deskripsi</h5>
@@ -52,10 +50,8 @@
         </div>
     </div>
 
-    {{-- ===== Kolom Kanan: Spesifikasi & Varian ===== --}}
     <div class="col-md-8">
 
-        {{-- ---- SPESIFIKASI TEKNIS ---- --}}
         <div class="card shadow-sm border-0 mb-4">
             <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
                 <h5 class="mb-0"><i class="bi bi-list-check text-info"></i> Spesifikasi Teknis ({{ $produk->spesifikasi->count() }})</h5>
@@ -110,7 +106,6 @@
             </div>
         </div>
 
-        {{-- ---- DAFTAR VARIAN ---- --}}
         <div class="card shadow-sm border-0">
             <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
                 <h5 class="mb-0"><i class="bi bi-collection text-success"></i> Varian Produk ({{ $produk->varian->count() }})</h5>

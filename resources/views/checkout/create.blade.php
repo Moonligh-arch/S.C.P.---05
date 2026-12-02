@@ -16,7 +16,6 @@
 
     <div class="row g-4">
         <div class="col-lg-8">
-            {{-- 1. Alamat Pengiriman --}}
             <div class="card border shadow-sm mb-4">
                 <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
                     <h6 class="fw-bold mb-0"><i class="bi bi-geo-alt text-primary"></i> 1. Alamat Pengiriman</h6>
@@ -49,7 +48,6 @@
                 </div>
             </div>
 
-            {{-- 2. Pilihan Pengiriman --}}
             <div class="card border shadow-sm mb-4">
                 <div class="card-header bg-white py-3">
                     <h6 class="fw-bold mb-0"><i class="bi bi-truck text-primary"></i> 2. Pilihan Pengiriman</h6>
@@ -79,7 +77,6 @@
                 </div>
             </div>
 
-            {{-- 3. Produk Dipesan --}}
             <div class="card border shadow-sm mb-4">
                 <div class="card-header bg-white py-3">
                     <h6 class="fw-bold mb-0"><i class="bi bi-phone text-primary"></i> 3. Produk Dipesan</h6>
@@ -107,7 +104,6 @@
                 </div>
             </div>
 
-            {{-- 4. Metode Pembayaran --}}
             <div class="card border shadow-sm">
                 <div class="card-header bg-white py-3">
                     <h6 class="fw-bold mb-0"><i class="bi bi-bank text-primary"></i> 4. Metode Pembayaran (Transfer Bank / E-Wallet)</h6>
@@ -138,7 +134,6 @@
             </div>
         </div>
 
-        {{-- 5. Ringkasan Pembayaran --}}
         <div class="col-lg-4">
             <div class="card border shadow-sm">
                 <div class="card-header bg-white py-3">

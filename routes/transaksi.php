@@ -9,23 +9,19 @@ use App\Http\Controllers\StatusPengirimanController;
 use App\Http\Controllers\TransaksiController;
 use Illuminate\Support\Facades\Route;
 
-// === Route Pembeli (wajib login) ===
 Route::middleware(['auth', 'role:pembeli'])->group(function () {
     Route::get('/status-pengiriman', [StatusPengirimanController::class, 'index'])
         ->name('pengiriman.status.index');
 
-    // Checkout
     Route::get('/checkout', [CheckoutController::class, 'create'])->name('checkout.create');
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
 
-    // Riwayat & Detail Transaksi Pembeli
     Route::get('/transaksi', [TransaksiController::class, 'index'])->name('transaksi.index');
     Route::get('/transaksi/{order}', [TransaksiController::class, 'show'])->name('transaksi.show');
     Route::post('/transaksi/{order}/bayar', [TransaksiController::class, 'uploadBukti'])->name('transaksi.bayar');
     Route::post('/transaksi/{order}/ulasan', [TransaksiController::class, 'simpanUlasan'])->name('transaksi.ulasan');
 });
 
-// === Route Admin Kelola Pesanan (wajib login + role admin) ===
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('metode-pengiriman', MetodePengirimanController::class)
         ->except(['show'])

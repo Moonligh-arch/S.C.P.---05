@@ -7,10 +7,6 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * Middleware sederhana untuk cek role pengguna.
- * TODO: ganti dengan middleware dari modul Profil jika sudah ada.
- */
 class CekRole
 {
     public function handle(Request $request, Closure $next, string $role): Response

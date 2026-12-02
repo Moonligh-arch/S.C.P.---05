@@ -76,7 +76,6 @@
 
 @section('content')
 
-{{-- ===== BREADCRUMB ===== --}}
 <nav aria-label="breadcrumb" class="mb-3">
     <ol class="breadcrumb breadcrumb-glass">
         <li class="breadcrumb-item"><a href="{{ route('katalog.index') }}">Katalog</a></li>
@@ -92,7 +91,6 @@
 
 <div class="row g-4 mb-5">
 
-    {{-- ===== KOLOM KIRI: GAMBAR ===== --}}
     <div class="col-lg-5">
         <div class="img-panel">
             <div class="glass-panel p-3 mb-3">
@@ -119,18 +117,21 @@
                 </span>
                 @if($produk->total_stok === 0)
                     <span class="badge bg-danger px-3 py-2 rounded-pill">
-                        <i class="bi bi-x-circle"></i> Stok Habis
+                        <i class="bi bi-x-circle"></i> Stok Produk Habis (0 unit)
+                    </span>
+                @elseif($produk->total_stok <= 5)
+                    <span class="badge bg-warning text-dark px-3 py-2 rounded-pill">
+                        <i class="bi bi-exclamation-triangle"></i> Stok Menipis ({{ $produk->total_stok }} unit)
                     </span>
                 @else
                     <span class="badge bg-success px-3 py-2 rounded-pill">
-                        <i class="bi bi-check-circle"></i> Tersedia
+                        <i class="bi bi-check-circle"></i> Total Stok: {{ $produk->total_stok }} unit
                     </span>
                 @endif
             </div>
         </div>
     </div>
 
-    {{-- ===== KOLOM KANAN: INFO & VARIAN ===== --}}
     <div class="col-lg-7">
 
         <div class="glass-panel p-4 mb-4">
@@ -173,10 +174,14 @@
             @endif
         </div>
 
-        {{-- Pilihan Varian --}}
         <div class="glass-panel p-4 mb-4">
             <h6 class="section-heading mb-3"><i class="bi bi-phone-fill" style="color: var(--sky-accent);"></i> Pilihan Varian &amp; Pembelian</h6>
             <p class="text-ink-muted small mb-3">Pilih spesifikasi RAM, penyimpanan, dan warna yang diinginkan.</p>
+                @if($produk->total_stok === 0)
+                    <div class="alert alert-danger py-2 px-3 small mb-3">
+                        <i class="bi bi-x-octagon"></i> Seluruh varian pada produk ini sedang habis dan belum dapat di-checkout.
+                    </div>
+                @endif
 
             <div class="d-flex flex-column gap-3">
                 @forelse($produk->varian as $v)
@@ -204,7 +209,7 @@
                                     <div class="price-accent fs-5">{{ formatRupiah($v->harga) }}</div>
                                 </div>
 
-                                @if(!auth()->check() || auth()->user()->role !== \App\Models\User::ROLE_ADMIN)
+                                @if(!auth()->check() || auth()->user()->isPembeli())
                                     @if($v->stok > 0)
                                         @if(Route::has('checkout.create'))
                                             <form action="{{ route('checkout.create') }}" method="GET" class="d-flex align-items-center gap-2">
@@ -239,7 +244,6 @@
             </div>
         </div>
 
-        {{-- Distribusi Rating --}}
         @if($jumlahUlasan > 0)
         <div class="glass-panel p-4 mb-4">
             <h6 class="section-heading mb-3"><i class="bi bi-bar-chart text-warning"></i> Ringkasan Ulasan</h6>
@@ -258,7 +262,7 @@
                         <div class="d-flex align-items-center gap-2 mb-1 rating-bar">
                             <span class="text-ink-muted small" style="width:16px;">{{ $bintang }}</span>
                             <i class="bi bi-star-fill text-warning" style="font-size:.7rem;"></i>
-                            <div class="progress grow">
+                            <div class="progress flex-grow-1">
                                 <div class="progress-bar bg-warning"
                                      style="width:{{ $jumlahUlasan > 0 ? round($jumlah / $jumlahUlasan * 100) : 0 }}%"></div>
                             </div>
@@ -273,7 +277,6 @@
     </div>
 </div>
 
-{{-- ===== ULASAN PEMBELI ===== --}}
 <div class="mb-5">
     <h5 class="section-heading mb-4"><i class="bi bi-chat-left-quote" style="color: var(--sky-accent);"></i> Ulasan Pembeli</h5>
 
@@ -288,10 +291,10 @@
                 <div class="col-12 col-md-6">
                     <div class="glass-panel p-3">
                         <div class="d-flex gap-3">
-                            <div class="avatar-circle shrink-0">
+                            <div class="avatar-circle flex-shrink-0">
                                 {{ mb_strtoupper(mb_substr($u->user->name ?? '?', 0, 1)) }}
                             </div>
-                            <div class="grow">
+                            <div class="flex-grow-1">
                                 <div class="d-flex justify-content-between align-items-start mb-1">
                                     <span class="fw-semibold text-ink">{{ $u->user->name ?? 'Pengguna' }}</span>
                                     <span class="text-ink-muted small">{{ $u->created_at->diffForHumans() }}</span>
@@ -317,7 +320,6 @@
     @includeIf('review.partials.form', ['produk' => $produk])
 </div>
 
-{{-- ===== PRODUK TERKAIT ===== --}}
 @if($produkTerkait->isNotEmpty())
 <div class="mb-4">
     <h5 class="section-heading mb-4">

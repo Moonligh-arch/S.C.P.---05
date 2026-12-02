@@ -1,10 +1,8 @@
 <div class="glass-topbar">
-    {{-- Brand Kiri --}}
     <a class="glass-brand" href="{{ url('/') }}">
         <i class="bi bi-phone"></i> SCP-05
     </a>
 
-    {{-- Pill Navigation Tengah --}}
     <nav class="glass-nav-pill" aria-label="Navigasi Utama">
         <a href="{{ route('katalog.index') }}"
            class="{{ request()->routeIs('katalog.index') ? 'active' : '' }}">
@@ -61,7 +59,6 @@
         @endauth
     </nav>
 
-    {{-- Tombol Kanan: Akun / Masuk / Daftar --}}
     <div class="d-flex align-items-center gap-2">
         @guest
             <a href="{{ route('login') }}" class="glass-action-pill">

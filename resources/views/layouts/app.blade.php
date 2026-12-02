@@ -16,7 +16,6 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
 
-    {{-- Jika halaman tidak memakai hero_frame khusus, tampilkan topbar standalone --}}
     @unless(View::hasSection('hero_frame'))
         <header class="container pt-3">
             <div class="glass-topbar-standalone">
@@ -25,13 +24,10 @@
         </header>
     @endunless
 
-    {{-- Hero Frame (khusus halaman katalog utama) --}}
     @yield('hero_frame')
 
-    {{-- Content --}}
     <main class="flex-grow-1 py-4">
         <div class="container">
-            {{-- Flash messages --}}
             @if(session('sukses'))
                 <div class="alert alert-success alert-dismissible fade show" role="alert">
                     <i class="bi bi-check-circle"></i> {{ session('sukses') }}
@@ -49,7 +45,6 @@
         </div>
     </main>
 
-    {{-- Footer --}}
     <footer class="glass-footer text-center py-3 mt-auto">
         <small>&copy; {{ date('Y') }} S.C.P.-05 Smartphone Store. Program Studi Informatika Universitas Jember.</small>
     </footer>

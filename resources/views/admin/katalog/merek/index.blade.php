@@ -9,7 +9,6 @@
     </a>
 </div>
 
-{{-- Pencarian --}}
 <form method="GET" class="mb-3">
     <div class="input-group input-group-sm" style="max-width:350px">
         <input type="text" name="cari" class="form-control" placeholder="Cari merek..." value="{{ $cari }}">

@@ -17,6 +17,7 @@ class ProdukController extends Controller
 
         $produk = Produk::with('merek')
             ->withCount('varian')
+            ->withSum('varian', 'stok')
             ->when($cari, fn ($q) => $q->where('nama', 'like', "%{$cari}%"))
             ->orderByDesc('created_at')
             ->paginate(10)
@@ -79,6 +80,10 @@ class ProdukController extends Controller
 
     public function destroy(Produk $produk)
     {
+        if (! $produk->bisaDihapus()) {
+            return back()->with('gagal', 'Produk tidak dapat dihapus karena sudah pernah masuk dalam pesanan.');
+        }
+
         $produk->delete();
 
         return redirect()->route('admin.produk.index')

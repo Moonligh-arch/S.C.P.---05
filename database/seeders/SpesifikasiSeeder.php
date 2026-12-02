@@ -6,15 +6,8 @@ use App\Models\Produk;
 use App\Models\SpesifikasiProduk;
 use Illuminate\Database\Seeder;
 
-/**
- * Seeder untuk mengisi tabel spesifikasi_produk.
- * Jalankan setelah KatalogSeeder.
- */
 class SpesifikasiSeeder extends Seeder
 {
-    /**
-     * Mapping: nama produk → array spesifikasi [nama_spek => nilai_spek]
-     */
     private array $data = [
 
         'Xiaomi 14 Ultra' => [
@@ -81,7 +74,7 @@ class SpesifikasiSeeder extends Seeder
             ['Berat',         '221 gram'],
         ],
 
-        'OPPO Reno 12 Pro' => [
+        'OPPO Reno 11 Pro 5G' => [
             ['Layar',         '6.7 inci AMOLED FHD+, 120Hz, Ceramic Shield'],
             ['Chipset',       'MediaTek Dimensity 9200+ (4 nm)'],
             ['Kamera Utama',  '50 MP OIS + 50 MP Telephoto 2x + 8 MP Ultrawide'],
@@ -107,7 +100,7 @@ class SpesifikasiSeeder extends Seeder
             ['Berat',         '221 gram'],
         ],
 
-        'vivo Y200t' => [
+        'vivo Y27s' => [
             ['Layar',         '6.67 inci FHD+ AMOLED, 120Hz'],
             ['Chipset',       'Qualcomm Snapdragon 4 Gen 2 (4 nm)'],
             ['Kamera Utama',  '50 MP OIS + 2 MP Bokeh'],
@@ -183,7 +176,6 @@ class SpesifikasiSeeder extends Seeder
                 continue;
             }
 
-            // Hindari duplikat saat seeder dijalankan ulang
             if ($produk->spesifikasi()->count() > 0) {
                 continue;
             }

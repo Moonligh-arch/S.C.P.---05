@@ -19,9 +19,6 @@ class VarianProduk extends Model
         'stok',
     ];
 
-    /**
-     * Cast tipe data supaya konsisten.
-     */
     protected function casts(): array
     {
         return [
@@ -30,17 +27,11 @@ class VarianProduk extends Model
         ];
     }
 
-    /**
-     * Relasi: varian milik satu produk.
-     */
     public function produk(): BelongsTo
     {
         return $this->belongsTo(Produk::class, 'produk_id');
     }
 
-    /**
-     * Label stok untuk tampilan di halaman detail.
-     */
     public function getLabelStokAttribute(): string
     {
         if ($this->stok === 0) {
@@ -54,9 +45,6 @@ class VarianProduk extends Model
         return 'Tersedia';
     }
 
-    /**
-     * Warna badge sesuai status stok (untuk Bootstrap).
-     */
     public function getBadgeStokAttribute(): string
     {
         return match (true) {
@@ -71,17 +59,11 @@ class VarianProduk extends Model
         return $this->hasMany(OrderItem::class, 'varian_produk_id');
     }
 
-    /**
-     * Cek apakah varian bisa dihapus.
-     */
     public function bisaDihapus(): bool
     {
         return ! $this->orderItems()->exists();
     }
 
-    /**
-     * Deskripsi ringkas varian (untuk label).
-     */
     public function getLabelAttribute(): string
     {
         return "{$this->ram} / {$this->penyimpanan} - {$this->warna}";

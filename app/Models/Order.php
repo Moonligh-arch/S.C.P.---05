@@ -45,9 +45,6 @@ class Order extends Model
         ];
     }
 
-    /**
-     * Daftar rekening bank / e-wallet tujuan toko.
-     */
     public static function bankAccounts(): array
     {
         return [
@@ -69,9 +66,6 @@ class Order extends Model
         ];
     }
 
-    /**
-     * Daftar label status pesanan.
-     */
     public static function statusLabels(): array
     {
         return [
@@ -139,7 +133,11 @@ class Order extends Model
 
     public function getBatasBayarAttribute(): Carbon
     {
-        return $this->created_at->copy()->addHours(24);
+        $acuan = $this->updated_at && $this->updated_at->greaterThan($this->created_at)
+            ? $this->updated_at
+            : $this->created_at;
+
+        return $acuan->copy()->addHours(24);
     }
 
     public function getBankInfoAttribute(): ?array
@@ -147,10 +145,6 @@ class Order extends Model
         return self::bankAccounts()[$this->payment_method] ?? null;
     }
 
-    /**
-     * Cek apakah pesanan pending sudah melewati batas 24 jam.
-     * Jika ya, batalkan otomatis dan kembalikan stok varian.
-     */
     public function cekDanBatalkanJikaKedaluwarsa(): bool
     {
         if ($this->status !== self::STATUS_PENDING) {

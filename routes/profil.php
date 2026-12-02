@@ -19,4 +19,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/profil', [ProfilController::class, 'updateProfil'])->name('profil.update');
     Route::put('/profil/alamat', [ProfilController::class, 'updateAlamat'])->name('profil.alamat');
     Route::put('/profil/password', [ProfilController::class, 'updatePassword'])->name('profil.password');
+    Route::put('/profil/stok/{varian}', [ProfilController::class, 'updateStok'])
+        ->middleware('role:admin')
+        ->name('profil.stok.update');
 });

@@ -27,6 +27,11 @@ class CheckoutController extends Controller
         $quantity = max(1, (int) $request->input('quantity', 1));
         $varian = VarianProduk::with('produk.merek')->findOrFail($variantId);
 
+        if ($varian->stok <= 0) {
+            return redirect()->route('katalog.show', $varian->produk_id)
+                ->with('gagal', 'Stok varian produk ini sedang habis dan tidak dapat di-checkout.');
+        }
+
         if ($varian->stok < $quantity) {
             return redirect()->route('katalog.show', $varian->produk_id)
                 ->with('gagal', 'Stok varian tidak mencukupi untuk jumlah yang diminta.');

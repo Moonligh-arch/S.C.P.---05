@@ -7,7 +7,6 @@
     <span class="text-muted small">Total: {{ $orders->total() }} pesanan</span>
 </div>
 
-{{-- Filter Status --}}
 <ul class="nav nav-pills mb-4 flex-wrap gap-2">
     <li class="nav-item">
         <a class="nav-link {{ !$statusFilter ? 'active' : 'bg-white border text-dark' }}"
@@ -77,7 +76,6 @@
                                     <i class="bi bi-image"></i> Lihat Bukti
                                 </button>
 
-                                {{-- Modal Bukti Pembayaran --}}
                                 <div class="modal fade" id="proofModal-{{ $order->id }}" tabindex="-1">
                                     <div class="modal-dialog modal-dialog-centered">
                                         <div class="modal-content">

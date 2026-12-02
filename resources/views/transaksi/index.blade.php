@@ -9,7 +9,6 @@
     </a>
 </div>
 
-{{-- Tab Filter Status --}}
 <ul class="nav nav-pills mb-4 flex-wrap gap-2">
     <li class="nav-item">
         <a class="nav-link {{ !$statusFilter ? 'active' : 'bg-white border text-dark' }}"
@@ -62,7 +61,6 @@
                                 <i class="bi bi-star"></i> Beri Rating
                             </button>
 
-                            {{-- Modal Beri Rating --}}
                             <div class="modal fade" id="ratingModal-{{ $order->id }}-{{ $item->produk_id }}" tabindex="-1">
                                 <div class="modal-dialog">
                                     <form action="{{ route('transaksi.ulasan', $order) }}" method="POST" class="modal-content">

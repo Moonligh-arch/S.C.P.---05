@@ -12,9 +12,8 @@ class OrderController extends Controller
 {
     public function index(Request $request)
     {
-        // Pastikan pesanan pending yang kedaluwarsa otomatis dibatalkan
         Order::where('status', Order::STATUS_PENDING)
-            ->where('created_at', '<=', now()->subHours(24))
+            ->where('updated_at', '<=', now()->subHours(24))
             ->get()
             ->each
             ->cekDanBatalkanJikaKedaluwarsa();

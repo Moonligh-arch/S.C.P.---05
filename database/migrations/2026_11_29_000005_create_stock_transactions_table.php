@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('varian_produk_id')->constrained('varian_produk')->cascadeOnDelete();
             $table->foreignId('order_id')->nullable()->constrained('orders')->nullOnDelete();
-            $table->string('type', 20); // 'out' atau 'in'
+            $table->string('type', 20);
             $table->unsignedInteger('quantity');
             $table->string('notes')->nullable();
             $table->timestamps();

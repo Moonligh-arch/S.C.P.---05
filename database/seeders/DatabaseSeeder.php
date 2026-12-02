@@ -11,20 +11,13 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        // User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
-
-        // Seed akun admin default
-        $this->call(AdminSeeder::class);
-        $this->call(CourierSeeder::class);
-        $this->call(ShippingMethodSeeder::class);
-
-        // Seed data katalog (merek, kategori, produk, varian, spesifikasi)
-        $this->call(KatalogSeeder::class);
-        $this->call(SpesifikasiSeeder::class);
+        $this->call([
+            AdminSeeder::class,
+            CourierSeeder::class,
+            UserSeeder::class,
+            ShippingMethodSeeder::class,
+            KatalogSeeder::class,
+            SpesifikasiSeeder::class,
+        ]);
     }
 }
